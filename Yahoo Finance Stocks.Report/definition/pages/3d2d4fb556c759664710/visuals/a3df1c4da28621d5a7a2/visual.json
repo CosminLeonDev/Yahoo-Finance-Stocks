@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
-  "name": "089ed2f2dbcc6f096efc",
+  "name": "a3df1c4da28621d5a7a2",
   "position": {
-    "x": 1051.5267175572519,
-    "y": 255.72519083969465,
-    "z": 5000,
-    "height": 59.160305343511446,
-    "width": 480.91603053435114,
+    "x": 1083.9483242253332,
+    "y": 299.81549393466662,
+    "z": 4000,
+    "height": 48.43173363559999,
+    "width": 345.94095453999995,
     "tabOrder": 5000
   },
   "visual": {
@@ -34,11 +34,6 @@
       }
     },
     "objects": {
-      "data": [
-        {
-          "properties": {}
-        }
-      ],
       "general": [
         {
           "properties": {
@@ -72,7 +67,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'20D'"
+                                "Value": "'30D'"
                               }
                             }
                           ]
@@ -394,7 +389,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "10D"
                 }
               }
             },
@@ -834,6 +829,26 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
-  "name": "24e9ea463e758bcbb5a9",
+  "name": "d9a10df58c6737960a0d",
   "position": {
     "x": 0,
     "y": 246,
@@ -89,7 +89,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'3M'"
+                                "Value": "'Citigroup'"
                               }
                             }
                           ]
