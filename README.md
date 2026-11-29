@@ -1,48 +1,38 @@
-📊 Yahoo Finance Stocks - Power BI Dashboard
+# Stock market dashboard in Power BI
 
-This interactive stock market dashboard provides a comprehensive view of financial market trends, stock performance, and key analytics. Designed for investors and traders, the dashboard integrates multiple data sources to display real-time and historical stock market insights.
+An interactive Power BI report for following stocks and market indices: price and volume over time, technical indicators and the day's top gainers and losers, in one page that reads in seconds.
 
-👋 Connect with me on 👉[LinkedIn](https://www.linkedin.com/in/cosmin-cimpeanu)! 
+Built by [Cosmin Leon](https://leondata.eu), freelance senior Power BI & Microsoft Fabric consultant ([Leon Data](https://leondata.eu)).
 
-![overview](https://github.com/user-attachments/assets/114a9928-d369-4a02-a236-974a0718a815)
+![Stock market dashboard](https://github.com/user-attachments/assets/114a9928-d369-4a02-a236-974a0718a815)
 
+## What it answers
+- How are the main indices (NASDAQ Composite, S&P 500) moving today, and against the previous close?
+- How has a stock moved over a chosen period, and is it inside or outside its normal range (Bollinger Bands)?
+- Which stocks gained or lost the most today, and on what volume?
 
+## How it is built
+- **Power BI Project (PBIP)** with the semantic model in **TMDL** and the report in **PBIR**, so the model, the DAX and the layout are readable and reviewable on GitHub.
+- **Star schema:** one fact table (`factStocks`) with daily prices and volume, dimensions for calendar, stocks (symbol, company, sector, industry), currency and period.
+- **Power Query function** (`fnStockData`) that loads the price history for each symbol in `dimInputStocks` when the report is refreshed.
+- **97 DAX measures** in a dedicated measure table: price changes, ranges, moving averages and Bollinger Bands, gainers and losers.
+- **Report:** filter panel on the left with bookmarks (show, hide, reset), KPIs across the top, the candlestick chart with volume below.
 
-🚀 Key Features:
+```
+Yahoo Finance chart API -> Power Query (fnStockData) -> factStocks + dimensions -> DAX measures -> report
+```
 
-📈 Market Overview & Indices
+## Run it
+1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (Windows).
+2. Clone this repository and open `Yahoo Finance Stocks.pbip`.
+3. Press **Refresh**. The data is downloaded from Yahoo Finance at that moment.
+4. To follow other stocks, edit the list in `dimInputStocks` (Transform data).
 
- - Displays key stock indices such as NASDAQ Composite, S&P 500, and Costco stock prices.
- - Highlights daily changes, percentage gains/losses, and real-time market trends 📊.
+## Data
+The price data comes from Yahoo Finance when you refresh the report. **No market data is stored in this repository**: Yahoo Finance data is for personal use, so it is not redistributed here. The report is for learning and demonstration, not investment advice.
 
+## Licence
+Code and report definition: [MIT](LICENSE). Company names and logos belong to their owners.
 
-📉 Stock Performance Analysis
-
- - Individual stock tracking with company selection on the left-hand panel 🔍.
- - Displays detailed stock information for companies like Amazon, Apple, Adobe, and more 🏢.
- - Interactive candlestick chart with Bollinger Bands, tracking stock price movements over different time frames ⏳.
- - Shows previous close, open price, day’s range, 52-week range, and volume traded 💹.
-
-🏆 Gainers & Losers Panel
-
- - Highlights top-performing stocks (Tesla, Shopify, Netflix, Wells Fargo, etc.) with percentage growth and trading volume 📊📈.
- - Shows biggest market losers, helping users track underperforming stocks 📉.
-
-🎯 Portfolio & Filtering Options
-
- - Users can select specific stocks or portfolios to track performance 🗂️.
- - Filtering options allow customization of displayed data based on stock categories or sectors 🏛️.
-
-📊 Visualizations & Analytics
-
- - Candlestick charts for detailed price movements 📉📊.
- - Volume bars to analyze trading activity 📦.
- - Trend indicators such as Bollinger Bands to assess volatility 📉📊.
- - Sector and industry classification to understand stock behavior in different markets 🌍.
-
-💡 Use Cases & Benefits
-
- - ✅ Helps investors and traders track stock performance in real-time.
- - ✅ Enables financial analysts to identify trends and make informed decisions.
- - ✅ Provides an intuitive and visually appealing interface for monitoring market movements.
- - ✅ Enhances stock research with technical indicators and historical performance tracking.
+---
+More dashboards, articles and the dashboard standard I follow: **[leondata.eu](https://leondata.eu)** · [LinkedIn](https://www.linkedin.com/in/cosmin-leon/) · cosmin@leondata.eu
