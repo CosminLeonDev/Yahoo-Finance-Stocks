@@ -1,2 +1,4 @@
+# Power BI local files: cached data and personal settings never go to Git
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+*.pbix
